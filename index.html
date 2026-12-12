@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa's Lists</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="christmas-scene">
+        <h1>Santa's Lists</h1>
+
+        <section class="list-card nice">
+            <h2>Nice List</h2>
+            <ul id="niceList" aria-live="polite"></ul>
+            <form id="niceForm">
+                <input id="niceName" type="text" placeholder="Add a name..."
+                       aria-label="Namn till Nice List" required>
+                <button type="submit">+ Add</button>
+            </form>
+        </section>
+
+        <section class="list-card naughty">
+            <h2>Naughty List</h2>
+            <ul id="naughtyList" aria-live="polite"></ul>
+            <form id="naughtyForm">
+                <input id="naughtyName" type="text" placeholder="Add a name..."
+                       aria-label="Namn till Naughty List" required>
+                <button type="submit">+ Add</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
