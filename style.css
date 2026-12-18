@@ -1,166 +1,132 @@
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    background: #0c2d55;
-    font-family: Arial, sans-serif;
+  margin: 0;
+  background: #0c2d55;
+  font-family: Arial, sans-serif;
 }
 
 /* Originalbilden är bakgrunden. Behåll bildens proportioner. */
 .christmas-scene {
-    position: relative;
-    width: min(100%, 150vh);
-    aspect-ratio: 3 / 2;
-    margin: auto;
-    background: url("images/christmas.webp") center / 100% 100% no-repeat;
-    container-type: inline-size;
+  position: relative;
+  width: min(100%, 150vh);
+  aspect-ratio: 3 / 2;
+  margin: auto;
+  background: url("images/christmas.webp") center / 100% 100% no-repeat;
+  container-type: inline-size;
 }
 
 /* Rubrikerna syns redan i illustrationen, men finns även som HTML
-   för skärmläsare och mobilvyn. */
-h1, h2 {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    margin: 0;
+   för skärmläsare (WCAG) */
+h1,
+h2 {
+  position: absolute;
+  opacity: 0;
 }
 
 /* Placera de riktiga listorna över listorna i originalbilden.
    Procent och cqw gör att de följer bildens storlek. */
+
+/* cqw (Container Query Width) är en relativ måttenhet i CSS där 
+   1cqw motsvarar 1 % av bredden på närmaste parent container. 
+   Till skillnad från vw, som utgår från webbläsarfönstrets bredd */
 .list-card {
-    position: absolute;
-    top: 42%;
-    width: 27.5%;
-    height: 30.5%;
-    padding: 0.3cqw 0.2cqw;
-    display: flex;
-    flex-direction: column;
-    gap: 1cqw;
-    border-radius: 0.8cqw;
-    font-size: 1.85cqw;
+  position: absolute;
+  top: 42%;
+  width: 27.5%;
+  height: 30.5%;
+  padding: 0.3cqw 0.2cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 1cqw;
+  border-radius: 0.8cqw;
+  font-size: 1.85cqw;
 }
 
 .nice {
-    left: 19.95%;
-    background: #f7fbef;
-    --accent: #216b19;
-    --row-color: #e2f1d9;
+  left: 19.95%;
+  background: #f7fbef;
+  --accent: #216b19;
+  --row-color: #e2f1d9;
 }
 
 .naughty {
-    left: 52.45%;
-    width: 28.1%;
-    background: #fef1f0;
-    --accent: #b4120b;
-    --row-color: #fbdad8;
+  left: 52.45%;
+  width: 28.1%;
+  background: #fef1f0;
+  --accent: #b4120b;
+  --row-color: #fbdad8;
 }
 
 /* Listan får en scrollbar om många namn läggs till. */
 ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 li {
-    background: var(--row-color);
-    padding: 0.8cqw 1.1cqw;
-    border-radius: 0.65cqw;
-    margin-bottom: 0.65cqw;
-    display: flex;
-    align-items: center;
-    gap: 1.5cqw;
-    font-weight: bold;
-    overflow-wrap: anywhere;
+  background: var(--row-color);
+  padding: 0.8cqw 1.1cqw;
+  border-radius: 0.65cqw;
+  margin-bottom: 0.65cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+  font-weight: bold;
+  overflow-wrap: anywhere;
 }
 
 /* En liten personikon före varje namn. */
 li::before {
-    content: "";
-    flex: 0 0 2.4cqw;
-    height: 2.2cqw;
-    background: radial-gradient(circle at 50% 25%, var(--accent) 0 23%, transparent 25%),
-                radial-gradient(ellipse at 50% 98%, var(--accent) 0 49%, transparent 51%);
+  content: "";
+  flex: 0 0 2.4cqw;
+  height: 2.2cqw;
+  background:
+    radial-gradient(circle at 50% 25%, var(--accent) 0 23%, transparent 25%),
+    radial-gradient(ellipse at 50% 98%, var(--accent) 0 49%, transparent 51%);
 }
 
 form {
-    display: flex;
-    gap: 0.65cqw;
-    padding: 0 0.5cqw;
-    margin-bottom: 0.2cqw;
+  display: flex;
+  gap: 0.65cqw;
+  padding: 0 0.5cqw;
+  margin-bottom: 0.2cqw;
 }
 
-input, button {
-    font: inherit;
-    font-size: 1.65cqw;
-    padding: 0.85cqw 1cqw;
-    border-radius: 0.7cqw;
+input,
+button {
+  font: inherit;
+  font-size: 1.65cqw;
+  padding: 0.85cqw 1cqw;
+  border-radius: 0.7cqw;
 }
 
 input {
-    flex: 1;
-    min-width: 0;
-    border: 2px solid #aaa;
-    background: white;
+  flex: 1;
+  min-width: 0;
+  border: 2px solid #aaa;
+  background: white;
 }
 
 button {
-    border: 0;
-    background: var(--accent);
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-    white-space: nowrap;
-    min-width: 7.8cqw;
+  border: 0;
+  background: var(--accent);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  min-width: 7.8cqw;
 }
 
 button:hover {
-    filter: brightness(1.15);
+  filter: brightness(1.15);
 }
 
-/* Mobil: visa riktiga rubriker och lägg korten under varandra. */
-@media (max-width: 750px) {
-    .christmas-scene {
-        width: 100%;
-        aspect-ratio: auto;
-        min-height: 100vh;
-        background-size: 100% auto;
-        background-position: top;
-        padding: 19% 16px 24px;
-    }
-
-    .list-card {
-        position: static;
-        width: 100%;
-        height: auto;
-        min-height: 240px;
-        padding: 16px;
-        margin: 0 0 18px;
-        font-size: 18px;
-        gap: 12px;
-        border: 3px solid var(--accent);
-        border-radius: 16px;
-    }
-
-    h2 {
-        position: static;
-        width: auto;
-        height: auto;
-        clip-path: none;
-        color: var(--accent);
-        text-align: center;
-    }
-
-    ul { max-height: 240px; }
-    li { padding: 10px; margin-bottom: 8px; gap: 12px; border-radius: 8px; }
-    li::before { flex-basis: 22px; height: 22px; }
-    form { gap: 8px; padding: 0; }
-    input, button { font-size: 16px; padding: 10px; border-radius: 8px; }
-}
+/* Här lägger man media queries */
+/* Om man vill göra sidan responsive */
